@@ -4,16 +4,16 @@
    [clj-yaml.core :as yaml]
    [clojure.java.io :as io]
    [clojure.java.shell :as shell]
+   [clojure.string :as str]
    [clojure.string :as string]
    [hiccup.core :as hiccup]
    [hiccup.page]
+   [scicloj.clay.v2.files :as files]
+   [scicloj.clay.v2.item :as item]
    [scicloj.clay.v2.prepare :as prepare]
    [scicloj.clay.v2.styles :as styles]
    [scicloj.clay.v2.util.portal :as portal]
-   [scicloj.clay.v2.util.resource :as resource]
-   [scicloj.clay.v2.files :as files]
-   [scicloj.clay.v2.item :as item]
-   [clojure.string :as str]))
+   [scicloj.clay.v2.util.resource :as resource]))
 
 (def special-lib-resources
   {:vega {:js {:from-local-copy
@@ -229,7 +229,8 @@
                 [:style (styles/main :bootstrap-toc-customization)])
               (include-libs spec [:css] special-libs)
               [:title (or title "Clay")]]
-        body [:body  {:style {:margin "auto"
+        body [:body  {:style {;; :margin "auto"
+                              :min-height "100%"
                               :border (when exception "2px solid red")}
                       :data-spy "scroll"
                       :data-target "#toc"}
@@ -243,20 +244,21 @@
               (when (some #{:scittle :reagent} deps)
                 (item/scittle-tag
                  item/scittle-header-form))
-              [:div.container
+              [:div.container {:style {:margin-top "auto" :margin-bottom "auto"}}
+               ;; "hello from teodor in container."
                [:div.row
                 (when toc?
                   [:div.col-sm-3
                    [:nav.sticky-top {:id "toc"
                                      :data-toggle "toc"}]])
-                [:div {:class (if toc?
+                [:div {#_#_:class (if toc?
                                 "col-sm-9"
                                 "col-sm-12")}
                  [:div
                   (->> items
                        (map-indexed
                         (fn [i item]
-                          [:div {:style {:margin "15px"}}
+                          [:div {#_#_:style {:margin "15px"}}
                            (prepare/item->hiccup item spec)]))
                        (into [:div]))]]]]
               [:script {:type "text/javascript"}

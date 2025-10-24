@@ -1,12 +1,12 @@
 (ns scicloj.clay.v2.item
-  (:require [clojure.pprint :as pp]
-            [scicloj.kindly-render.shared.jso :as jso]
+  (:require [clj-commons.format.exceptions :as fe]
+            [clojure.pprint :as pp]
+            [clojure.string :as str]
             [scicloj.clay.v2.files :as files]
             [scicloj.clay.v2.util.image :as util.image]
-            [scicloj.kind-portal.v1.api :as kind-portal]
             [scicloj.clay.v2.util.meta :as meta]
-            [clojure.string :as str]
-            [clj-commons.format.exceptions :as fe]))
+            [scicloj.kind-portal.v1.api :as kind-portal]
+            [scicloj.kindly-render.shared.jso :as jso]))
 
 (def *id (atom 0))
 
@@ -157,7 +157,7 @@
    :deps   [:katex]})
 
 (def separator
-  {:hiccup [:div {:style
+  {:hiccup [:div {#_#_:style
                   {:height           "2px"
                    :width            "100%"
                    :background-color "grey"}}]})
@@ -326,6 +326,7 @@
 (defn info-line [{:keys [path url]}]
   {:hiccup
    [:div
+    #_
     (when path
       [:pre
        [:small
